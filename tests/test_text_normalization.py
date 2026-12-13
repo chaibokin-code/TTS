@@ -129,6 +129,7 @@ _CHANGE_CASES = [
     ("Portuguese", "custa R$ 1 250", "custa mil, duzentos e cinquenta reais"),
     ("Portuguese", "custa R$ 1\u00a0250,00", "custa mil, duzentos e cinquenta reais"),
     ("Portuguese", "custa R$ 1", "custa um real"),
+    ("Portuguese", "R$ 5 2024", "cinco reais dois mil e vinte e quatro"),
     ("Portuguese", "custa R$ 1,00", "custa um real"),
     ("Portuguese", "apenas R$ 0,50", "apenas cinquenta centavos"),
     ("Portuguese", "apenas R$ 0,01", "apenas um centavo"),
@@ -416,6 +417,20 @@ _UNCHANGED_CASES = [
     ("English", "a lone * stays"),
     # Unspaced arithmetic keeps its multiplication signs
     (None, "2*3*4 and 10**2"),
+    # ... even where digits would verbalize. A number glued to a surviving
+    # `*` must stay as written: verbalizing it emits "<word>*<word>", which a
+    # second pass reads as intraword emphasis and strips ("two*three*four" ->
+    # "twothreefour"), breaking the idempotency contract the module docstring
+    # promises. Same glued-expressions-stay-unchanged rule as "1/2", "3-5".
+    ("English", "2*3*4 and 10**2"),
+    ("English", "The answer is 2*3*4."),
+    ("English", "a 3rd*place finish"),
+    ("English", "50%* growth"),
+    ("English", "pay $5*3"),
+    ("English", "12:30* midnight"),
+    ("Portuguese", "2*1:01*3"),
+    ("Portuguese", "2*R$ 5"),
+    ("Portuguese", "R$ 1 250*3"),
     ("English", "[**bold**] markers inside brackets stay untouched"),
     # Plain text is byte-identical
     ("English", "The quick brown fox jumps."),
